@@ -56,3 +56,10 @@ test("says so when the app itself does not answer", async ({ page }) => {
   await check(page);
   await expect(page.getByRole("alert").filter({ hasText: "The download did not work." })).toBeVisible();
 });
+
+test("is signed, and the link keeps this page open", async ({ page }) => {
+  await page.goto("/");
+  const signature = page.getByRole("contentinfo").getByRole("link", { name: /SparkWebDigital/ });
+  await expect(signature).toHaveAttribute("href", "https://www.sparkwebdigital.ca/");
+  await expect(signature).toHaveAttribute("target", "_blank");
+});

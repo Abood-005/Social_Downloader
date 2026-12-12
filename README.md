@@ -71,3 +71,9 @@ Cookies give access to your account. Never commit them or share them in an issue
 ## Fair use
 
 Only save videos you own or have permission to save. Not affiliated with Instagram, TikTok or Facebook.
+
+## Privacy
+
+Your list of recent downloads stays in your own browser. There is no tracking and no database.
+
+Built by [SparkWebDigital](https://www.sparkwebdigital.ca/).

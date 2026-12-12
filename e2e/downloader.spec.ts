@@ -198,3 +198,25 @@ for (const width of [360, 768, 1440]) {
     await fits();
   });
 }
+
+test("keeps the history in this browser only", async ({ page, browser }) => {
+  const sent: string[] = [];
+  page.on("request", (request) => sent.push(`${request.url()} ${request.postData() ?? ""}`));
+  await paste(page, link("harbour"));
+  await page.getByRole("button", { name: "Download" }).click();
+  await page.getByRole("button", { name: "Download another" }).click({ timeout: 10_000 });
+  await expect(page.getByText("Saved in this browser only.")).toBeVisible();
+  expect(sent.filter((request) => request.includes("harbour"))).toEqual([]);
+
+  // Someone else who opens the same page has an empty list.
+  const other = await browser.newContext();
+  const theirs = await other.newPage();
+  await theirs.goto(page.url());
+  await theirs.waitForLoadState("networkidle");
+  await expect(theirs.getByRole("heading", { name: "Recent downloads" })).toHaveCount(0);
+  await other.close();
+
+  await page.getByRole("button", { name: "Clear history" }).click();
+  await expect(page.getByRole("heading", { name: "Recent downloads" })).toHaveCount(0);
+  expect(await page.evaluate(() => Object.keys(window.localStorage))).toEqual([]);
+});

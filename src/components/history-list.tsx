@@ -21,6 +21,7 @@ export function HistoryList({ entries, onPick, disabled }: HistoryListProps) {
           Clear history
         </Button>
       </div>
+      <p className="mt-2 text-soft">Saved in this browser only. It is never sent anywhere.</p>
       <ul className="mt-6 border-b border-line">
         {entries.map((entry) => (
           <li
