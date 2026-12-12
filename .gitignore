@@ -1,0 +1,29 @@
+# Local settings and notes
+.env*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Videos and temp files made by the app
+/downloads/
+/tmp/
+
+# Cookies exported from a browser
+cookies*.txt
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
+
+# Test output
+coverage/
+test-results/
+playwright-report/
