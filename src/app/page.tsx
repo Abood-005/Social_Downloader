@@ -1,7 +1,8 @@
+"use client";
+
+import { Downloader } from "@/components/downloader";
+import { demoLinks, mockClient } from "@/lib/mock-client";
+
 export default function Home() {
-  return (
-    <main>
-      <h1>Social Downloader</h1>
-    </main>
-  );
+  return <Downloader client={mockClient} demoLinks={demoLinks} />;
 }

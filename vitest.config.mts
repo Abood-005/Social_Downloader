@@ -7,7 +7,5 @@ export default defineConfig({
   },
   test: {
     include: ["src/**/*.test.ts"],
-    // The first unit tests arrive with the link checks and the engine.
-    passWithNoTests: true,
   },
 });

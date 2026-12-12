@@ -1,1 +1,106 @@
 @import "tailwindcss";
+
+/* Tailwind's own colours and rounded corners are switched off.
+   Only the tokens below exist. */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.125rem;
+  --text-label--letter-spacing: 0.14em;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-travel: travel 1.6s cubic-bezier(0.83, 0, 0.17, 1) infinite;
+
+  @keyframes travel {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(400%);
+    }
+  }
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-fg: var(--fg);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-field: var(--field);
+  --color-ember: var(--ember);
+  --color-ember-text: var(--ember-text);
+  --color-button: var(--button);
+  --color-button-hover: var(--button-hover);
+  --color-on-button: var(--on-button);
+  --color-danger: var(--danger);
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+}
+
+/* Real hover and focus, plus a way for the style guide to show them. */
+@custom-variant hot (&:hover, &[data-show="hover"]);
+@custom-variant lit (&:focus-visible, &[data-show="focus"]);
+
+@layer base {
+  :root {
+    --ember: #eb471e;
+    --button: #ca3a16;
+    --button-hover: #a82f10;
+    --on-button: #ffffff;
+  }
+
+  html {
+    background: #11100d;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled),
+  label {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .on-ink {
+    --ground: #11100d;
+    --fg: #f0eae0;
+    --soft: #a49a8e;
+    --line: #3d3933;
+    --edge: #7c746a;
+    --field: rgb(240 234 224 / 0.05);
+    --ember-text: #f56a45;
+    --danger: #f58484;
+    color: var(--fg);
+    background: linear-gradient(165deg, #0f0d0b 0%, #1a1814 55%, #24211e 100%);
+  }
+
+  .on-paper {
+    --ground: #f3efe7;
+    --fg: #11100d;
+    --soft: #67615a;
+    --line: #ccc3b8;
+    --edge: #8a8277;
+    --field: rgb(17 16 13 / 0.03);
+    --ember-text: #ba3412;
+    --danger: #af1d1d;
+    color: var(--fg);
+    background: var(--ground);
+  }
+
+  /* The browser's autofill would otherwise paint the field blue. */
+  input:autofill {
+    -webkit-text-fill-color: var(--fg);
+    transition: background-color 99999s;
+  }
+}
