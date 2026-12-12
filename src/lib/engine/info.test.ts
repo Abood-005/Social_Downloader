@@ -8,6 +8,9 @@ describe("titleOf", () => {
     [{ title: "Video by studio", description: "" }, "Video by studio"],
     [{ title: "Video by studio", description: "#one #two\nReal caption" }, "Real caption"],
     [{ title: "#one #two", description: null }, "#one"],
+    [{ title: "1.3M views · 23K reactions | 5 exercises | Someone", description: "5 exercises" }, "5 exercises"],
+    [{ title: "1.3M views · 23K reactions | 5 exercises | Someone", description: "" }, "5 exercises | Someone"],
+    [{ title: "100 views of Paris | Travel", description: "Something else" }, "100 views of Paris | Travel"],
     [{ title: "A normal title", description: "Something else" }, "A normal title"],
     [{ title: null, description: null }, ""],
   ])("%j", (video, title) => {

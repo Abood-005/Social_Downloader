@@ -8,6 +8,7 @@ import { cleanFileName } from "./file-name";
 import { createJobFolder, keepTime, removeFolder, removeOldFolders } from "./folders";
 import { maxItems, titleOf, type RawVideo } from "./info";
 import { run, stopTree } from "./process";
+import { followShortLink } from "./short-links";
 import { ProgressTracker, type RawProgress } from "./progress";
 import { baseArguments, hasFfmpeg, ytDlpPath } from "./tools";
 
@@ -121,6 +122,7 @@ async function work(job: Job): Promise<void> {
   if (!(await hasFfmpeg())) throw new EngineError("TOOL_MISSING", "ffmpeg was not found");
   job.stop.signal.throwIfAborted();
 
+  const url = await followShortLink(job.request.url, job.stop.signal);
   const folder = await createJobFolder();
   job.folder = folder;
   job.stop.signal.throwIfAborted();
@@ -178,7 +180,7 @@ async function work(job: Job): Promise<void> {
       "--progress-template=download:@P %(progress.{status,filename,downloaded_bytes,total_bytes,total_bytes_estimate,speed,eta})j",
       "--progress-template=postprocess:@S %(progress.status)s",
       "--",
-      job.request.url,
+      url,
     ],
     { onLine, onStart: (child) => (job.child = child), signal: job.stop.signal, timeout: jobTimeout },
   );

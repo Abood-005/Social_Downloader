@@ -2,6 +2,7 @@ import { readLink } from "../links";
 import type { Platform, VideoInfo, VideoItem } from "../types";
 import { EngineError, readError } from "./errors";
 import { run } from "./process";
+import { followShortLink } from "./short-links";
 import { loadThumbnail } from "./thumbnail";
 import { baseArguments, ytDlpPath } from "./tools";
 
@@ -27,18 +28,26 @@ export type RawVideo = {
 
 const maxTitle = 200;
 
+/** For example "1.3M views · 23K reactions | " at the start of a Facebook title. */
+const counts = /^[\d.,]+\s?[KMB]? (views|reactions|likes|comments|shares)( · [\d.,]+\s?[KMB]? \w+)* \| /i;
+
 /**
- * Instagram names every post "Video by someone", and TikTok cuts its titles short.
- * The first line of the caption is better in both cases.
+ * Instagram names every post "Video by someone", TikTok cuts its titles short, and
+ * Facebook starts with view counts. The first line of the caption is better each time.
  */
 export function titleOf(video: Pick<RawVideo, "title" | "description">): string {
-  const title = video.title?.trim() ?? "";
+  const original = video.title?.trim() ?? "";
+  const title = original.replace(counts, "");
   const caption =
     video.description
       ?.split(/\r?\n/)
       .map((line) => line.trim())
       .find((line) => line !== "" && !/^(#\S+\s*)+$/.test(line)) ?? "";
-  const weak = title === "" || /^(video|reel|post|story) by /i.test(title) || /(\.\.\.|…)$/.test(title);
+  const weak =
+    title === "" ||
+    /^(video|reel|post|story) by /i.test(title) ||
+    title !== original ||
+    /(\.\.\.|…)$/.test(title);
   const best = weak && caption ? caption : title;
 
   const withoutTags = best.replace(/(\s+#[^\s#]+)+\s*$/u, "");
@@ -89,6 +98,7 @@ export function toItems(raw: RawVideo, platform: Platform): VideoItem[] {
 export async function getVideoInfo(text: string, signal?: AbortSignal): Promise<VideoInfo> {
   const link = readLink(text);
   if (!link.ok) throw new EngineError(link.code);
+  const url = await followShortLink(link.url, signal);
 
   const { stdout, stderr } = await run(
     ytDlpPath(),
@@ -99,7 +109,7 @@ export async function getVideoInfo(text: string, signal?: AbortSignal): Promise<
       "--ignore-no-formats-error",
       `--playlist-items=1:${maxItems}`,
       "--",
-      link.url,
+      url,
     ],
     { signal, timeout: infoTimeout },
   );
@@ -122,7 +132,7 @@ export async function getVideoInfo(text: string, signal?: AbortSignal): Promise<
   signal?.throwIfAborted();
   return {
     platform: link.platform,
-    sourceUrl: link.url,
+    sourceUrl: url,
     items: items.map((item, position) => ({ ...item, thumbnailUrl: thumbnails[position] })),
   };
 }
