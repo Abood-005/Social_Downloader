@@ -10,6 +10,7 @@ import { selectedItem, useDownloader, type Choice, type DownloaderState } from "
 import { Button, ButtonLink } from "./button";
 import { ChoiceGroup } from "./choice-group";
 import { HistoryList } from "./history-list";
+import { BackIcon } from "./icons";
 import { ItemPicker } from "./item-picker";
 import { LinkField } from "./link-field";
 import { Message } from "./message";
@@ -80,7 +81,7 @@ function VideoPanel({ state, children }: { state: Choice; children: ReactNode })
 }
 
 export function Downloader({ client, demoLinks }: DownloaderProps) {
-  const { url, state, check, cancelCheck, changeUrl, choose, download, cancelDownload, backToChoice, reset } =
+  const { url, state, check, backToStart, changeUrl, choose, download, cancelDownload, backToChoice, reset } =
     useDownloader(client);
   const history = useHistory();
 
@@ -130,7 +131,7 @@ export function Downloader({ client, demoLinks }: DownloaderProps) {
               check(text);
               return true;
             }}
-            onCancel={cancelCheck}
+            onCancel={backToStart}
             checking={state.stage === "checking"}
             disabled={state.stage === "working"}
             site={link.ok ? platformNames[link.platform] : undefined}
@@ -173,6 +174,13 @@ export function Downloader({ client, demoLinks }: DownloaderProps) {
       {state.stage !== "idle" && state.stage !== "checking" && (
         <Section tone="paper" className="grow">
           <div ref={panel} tabIndex={-1} role="group" aria-label="Video" className="outline-none">
+            {/* One step back. During a download, Cancel does this job. */}
+            {state.stage !== "working" && (
+              <Button look="quiet" onClick={state.stage === "ready" ? backToStart : backToChoice}>
+                <BackIcon />
+                Back
+              </Button>
+            )}
             <VideoPanel state={state}>
               {state.stage === "ready" && (
                 <div className="mt-10 grid gap-10">

@@ -86,7 +86,8 @@ export function useDownloader(client: DownloaderClient) {
     setState({ stage: "idle", error: null });
   }
 
-  function cancelCheck() {
+  /** Leaves the link in the field, so it can be changed or checked again. */
+  function backToStart() {
     begin();
     setState({ stage: "idle", error: null });
   }
@@ -187,8 +188,8 @@ export function useDownloader(client: DownloaderClient) {
   }
 
   function backToChoice() {
-    setState((now) => (now.stage === "failed" ? { stage: "ready", cancelled: false, ...choiceOf(now) } : now));
+    setState((now) => (now.stage === "failed" || now.stage === "done" ? { stage: "ready", cancelled: false, ...choiceOf(now) } : now));
   }
 
-  return { url, state, check, cancelCheck, changeUrl, choose, download, cancelDownload, backToChoice, reset };
+  return { url, state, check, backToStart, changeUrl, choose, download, cancelDownload, backToChoice, reset };
 }

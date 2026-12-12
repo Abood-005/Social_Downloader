@@ -140,6 +140,23 @@ test("offers another quality when the file is too large", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Download" })).toBeVisible();
 });
 
+test("goes back one step at a time", async ({ page }) => {
+  const back = page.getByRole("button", { name: "Back" });
+  await paste(page, link("harbour"));
+  await page.getByRole("radio", { name: /Audio only/ }).check();
+  await page.getByRole("button", { name: "Download" }).click();
+  await expect(page.getByRole("button", { name: "Cancel" })).toBeVisible();
+  await expect(back).toHaveCount(0);
+  await expect(page.getByText("Your audio is ready.")).toBeVisible({ timeout: 10_000 });
+
+  await back.click();
+  await expect(page.getByRole("radio", { name: /Audio only/ })).toBeChecked();
+  await back.click();
+  await expect(title(page, "Morning at the harbour")).toHaveCount(0);
+  await expect(field(page)).toHaveValue(link("harbour"));
+  await expect(field(page)).toBeFocused();
+});
+
 test("shows no percentage when the size is unknown", async ({ page }) => {
   await paste(page, link("unknown-size"));
   await page.getByRole("button", { name: "Download" }).click();
@@ -153,6 +170,8 @@ test("works with the keyboard alone", async ({ page }) => {
   await page.keyboard.type(link("harbour"));
   await page.keyboard.press("Enter");
   await expect(page.getByRole("group", { name: "Video", exact: true })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Back" })).toBeFocused();
   await page.keyboard.press("Tab");
   await page.keyboard.press("ArrowDown");
   await expect(page.getByRole("radio", { name: /Smaller file/ })).toBeChecked();
