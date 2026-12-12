@@ -149,6 +149,6 @@ export const mockClient: DownloaderClient = {
   },
 
   fileUrl() {
-    return `data:text/plain,${encodeURIComponent("This is demo data. Real videos come once the API is connected.")}`;
+    return `data:text/plain,${encodeURIComponent("This is demo data, not a video.")}`;
   },
 };

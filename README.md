@@ -2,7 +2,7 @@
 
 A web app for saving videos from Instagram, TikTok and Facebook share links. It runs on your own computer.
 
-## What it will do
+## How it works
 
 1. You paste a share link.
 2. The app shows the video's thumbnail, title, author and length.
@@ -25,6 +25,8 @@ winget install --id yt-dlp.FFmpeg --exact
 ```
 
 Only tested on Windows 11.
+
+If PowerShell says that running scripts is disabled, type `npm.cmd` instead of `npm`.
 
 ## Run it
 

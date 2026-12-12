@@ -4,7 +4,8 @@ import type { Platform } from "./types";
 
 export type HistoryEntry = { title: string; platform: Platform; url: string; savedAt: number };
 
-const key = "social-downloader.history";
+/** The demo page keeps its own list, so made-up videos never mix with real ones. */
+const storageKey = () => (window.location.pathname === "/demo" ? "social-downloader.demo" : "social-downloader.saved");
 const limit = 10;
 const empty: HistoryEntry[] = [];
 const listeners = new Set<() => void>();
@@ -44,7 +45,7 @@ export function withEntry(entries: HistoryEntry[], entry: HistoryEntry): History
 function read(): HistoryEntry[] {
   let text: string | null = null;
   try {
-    text = window.localStorage.getItem(key);
+    text = window.localStorage.getItem(storageKey());
   } catch {
     // Storage can be blocked by browser settings. History is then empty.
   }
@@ -57,8 +58,8 @@ function read(): HistoryEntry[] {
 
 function write(entries: HistoryEntry[]) {
   try {
-    if (entries.length === 0) window.localStorage.removeItem(key);
-    else window.localStorage.setItem(key, JSON.stringify(entries));
+    if (entries.length === 0) window.localStorage.removeItem(storageKey());
+    else window.localStorage.setItem(storageKey(), JSON.stringify(entries));
   } catch {
     // Not being able to remember a download must not break the download.
   }

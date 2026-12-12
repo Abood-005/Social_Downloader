@@ -15,7 +15,7 @@ async function paste(page: Page, text: string) {
 const title = (page: Page, name: string) => page.getByRole("heading", { level: 2, name });
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/demo");
   // The demo buttons only react once the page is ready for input.
   await page.waitForLoadState("networkidle");
 });

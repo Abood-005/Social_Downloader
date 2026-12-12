@@ -1,11 +1,12 @@
+import { locate } from "./locate";
 import { run } from "./process";
 
 export function ytDlpPath(): string {
-  return process.env.YTDLP_PATH?.trim() || "yt-dlp";
+  return process.env.YTDLP_PATH?.trim() || locate("yt-dlp");
 }
 
 export function ffmpegPath(): string {
-  return process.env.FFMPEG_PATH?.trim() || "ffmpeg";
+  return process.env.FFMPEG_PATH?.trim() || locate("ffmpeg");
 }
 
 /**
@@ -35,8 +36,9 @@ export function baseArguments(): string[] {
     "--retries=3",
     `--ies=${allowedSites.join(",")}`,
   ];
-  const ffmpeg = process.env.FFMPEG_PATH?.trim();
-  if (ffmpeg) args.push(`--ffmpeg-location=${ffmpeg}`);
+  const ffmpeg = ffmpegPath();
+  // By name alone, yt-dlp finds it without help.
+  if (ffmpeg !== "ffmpeg") args.push(`--ffmpeg-location=${ffmpeg}`);
   const browser = process.env.COOKIES_FROM_BROWSER?.trim();
   if (browser) args.push(`--cookies-from-browser=${browser}`);
   return args;

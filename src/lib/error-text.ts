@@ -32,7 +32,7 @@ export const errorText: Record<ErrorCode, { title: string; next: string }> = {
   },
   TOOL_MISSING: {
     title: "yt-dlp or ffmpeg is not installed.",
-    next: "Install both, then start the app from a new terminal. The README has the commands.",
+    next: "Install both, then restart the app. The README has the commands.",
   },
   TIMED_OUT: {
     title: "The site took too long to answer.",
