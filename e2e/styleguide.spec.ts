@@ -8,7 +8,7 @@ test("quality can be changed with the arrow keys", async ({ page }) => {
   const group = page.getByRole("group", { name: "Quality" }).first();
   await group.getByRole("radio", { name: /Best quality/ }).focus();
   await page.keyboard.press("ArrowRight");
-  await expect(group.getByRole("radio", { name: /Smaller file/ })).toBeChecked();
+  await expect(group.getByRole("radio", { name: /Plays anywhere/ })).toBeChecked();
 });
 
 test("progress reports a number only when the size is known", async ({ page }) => {

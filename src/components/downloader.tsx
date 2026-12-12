@@ -21,7 +21,7 @@ import { Wordmark } from "./wordmark";
 
 const qualities: { value: Quality; label: string; detail: string }[] = [
   { value: "best", label: "Best quality", detail: "Highest resolution available" },
-  { value: "small", label: "Smaller file", detail: "Up to 720p" },
+  { value: "small", label: "Plays anywhere", detail: "H.264, up to 720p" },
   { value: "audio", label: "Audio only", detail: "M4A, no picture" },
 ];
 

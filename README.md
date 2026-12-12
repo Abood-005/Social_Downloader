@@ -6,7 +6,7 @@ A web app for saving videos from Instagram, TikTok and Facebook share links. It 
 
 1. You paste a share link.
 2. The app shows the video's thumbnail, title, author and length.
-3. You choose best quality, a smaller file, or audio only.
+3. You choose best quality, a version that plays anywhere, or audio only.
 4. You save the file.
 
 There is no account and no hosted version. The server only accepts connections from the computer it runs on.
@@ -43,7 +43,7 @@ All settings are optional. To change one, copy `.env.example` to `.env.local` an
 
 | Name | What it sets |
 | --- | --- |
-| `DOWNLOAD_DIR` | Folder for finished videos. Defaults to `downloads` in the project. |
+| `DOWNLOAD_DIR` | Folder for files the app is working on. Defaults to `downloads` in the project. Emptied after an hour, so use Save file to keep a video. |
 | `YTDLP_PATH` | Full path to yt-dlp, if it is not found by name. |
 | `FFMPEG_PATH` | Full path to ffmpeg, if it is not found by name. |
 | `COOKIES_FROM_BROWSER` | Browser to read login cookies from, for example `firefox`. |

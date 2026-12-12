@@ -92,12 +92,12 @@ test("can cancel while checking", async ({ page }) => {
 
 test("can cancel a download and start it again", async ({ page }) => {
   await paste(page, link("harbour"));
-  await page.getByRole("radio", { name: /Smaller file/ }).check();
+  await page.getByRole("radio", { name: /Plays anywhere/ }).check();
   await page.getByRole("button", { name: "Download" }).click();
   await expect(page.getByRole("progressbar", { name: "Downloading" })).toBeVisible();
   await page.getByRole("button", { name: "Cancel" }).click();
   await expect(page.getByText("Download cancelled.")).toBeVisible();
-  await expect(page.getByRole("radio", { name: /Smaller file/ })).toBeChecked();
+  await expect(page.getByRole("radio", { name: /Plays anywhere/ })).toBeChecked();
   await page.waitForTimeout(800);
   await expect(page.getByRole("progressbar")).toHaveCount(0);
   await page.getByRole("button", { name: "Download" }).click();
@@ -174,7 +174,7 @@ test("works with the keyboard alone", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Back" })).toBeFocused();
   await page.keyboard.press("Tab");
   await page.keyboard.press("ArrowDown");
-  await expect(page.getByRole("radio", { name: /Smaller file/ })).toBeChecked();
+  await expect(page.getByRole("radio", { name: /Plays anywhere/ })).toBeChecked();
   await page.keyboard.press("Tab");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("link", { name: "Save file" })).toBeVisible({ timeout: 10_000 });
