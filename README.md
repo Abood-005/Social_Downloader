@@ -2,12 +2,18 @@
 
 A web app for saving videos from Instagram, TikTok and Facebook share links. It runs on your own computer.
 
+![The start screen of Social Downloader](docs/screenshots/start.png)
+
 ## How it works
 
 1. You paste a share link.
 2. The app shows the video's thumbnail, title, author and length.
 3. You choose best quality, a version that plays anywhere, or audio only.
 4. You save the file.
+
+| Choose the quality | Downloading | Finished |
+| --- | --- | --- |
+| ![A video with the quality choices](docs/screenshots/choose.png) | ![A download at 49 percent](docs/screenshots/downloading.png) | ![A finished download, ready to save](docs/screenshots/finished.png) |
 
 There is no account and no hosted version. The server only accepts connections from the computer it runs on.
 
