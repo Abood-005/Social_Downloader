@@ -53,8 +53,29 @@ async function readVersion(command: string, args: string[], pattern: RegExp): Pr
   }
 }
 
+export type ToolStatus = { ytDlp: string | null; ffmpeg: string | null };
+
+// Starting yt-dlp takes a second or two, so the answer is kept for a while.
+// A missing program is asked about again soon, so an installation shows up quickly.
+let remembered: { key: string; at: number; status: Promise<ToolStatus> } | null = null;
+const keepFound = 10 * 60 * 1000;
+const keepMissing = 15 * 1000;
+
 /** The version of each program, or null when it cannot be started. */
-export async function getToolStatus(): Promise<{ ytDlp: string | null; ffmpeg: string | null }> {
+export function getToolStatus(): Promise<ToolStatus> {
+  const key = `${ytDlpPath()}|${ffmpegPath()}`;
+  const now = Date.now();
+  if (remembered && remembered.key === key && now - remembered.at < keepMissing) return remembered.status;
+  const status = readStatus();
+  remembered = { key, at: now, status };
+  void status.then((found) => {
+    // Found programs are kept longer by moving the time forward.
+    if (remembered?.status === status && found.ytDlp && found.ffmpeg) remembered.at = now + keepFound - keepMissing;
+  });
+  return status;
+}
+
+async function readStatus(): Promise<ToolStatus> {
   const [ytDlp, ffmpeg] = await Promise.all([
     readVersion(ytDlpPath(), ["--ignore-config", "--version"], /^(\S+)/),
     readVersion(ffmpegPath(), ["-version"], /^ffmpeg version (\S+)/),

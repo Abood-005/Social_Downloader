@@ -1,7 +1,10 @@
-export function Signature() {
+import type { ReactNode } from "react";
+
+/** `extra` sits on the right, for example the yt-dlp version. */
+export function Signature({ extra }: { extra?: ReactNode }) {
   return (
     <footer className="on-ink border-t border-line">
-      <div className="mx-auto max-w-[1400px] px-5 py-6 md:px-12">
+      <div className="mx-auto flex max-w-[1400px] flex-wrap items-baseline justify-between gap-x-10 gap-y-3 px-5 py-6 md:px-12">
         <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <span className="font-mono text-label uppercase text-soft">Built by</span>
           {/* A new tab, so a running download is not lost. */}
@@ -15,6 +18,7 @@ export function Signature() {
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </p>
+        {extra}
       </div>
     </footer>
   );

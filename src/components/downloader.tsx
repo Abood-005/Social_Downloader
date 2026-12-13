@@ -30,6 +30,10 @@ type DownloaderProps = {
   client: DownloaderClient;
   /** Only set while the app runs on fake data. */
   demoLinks?: { label: string; url: string }[];
+  /** Shown under the link field, for example when yt-dlp is missing. */
+  notice?: ReactNode;
+  /** Shown in the footer, for example the yt-dlp version. */
+  footer?: ReactNode;
 };
 
 /** Short updates for screen readers. Progress is read out every 25 percent. */
@@ -81,7 +85,7 @@ function VideoPanel({ state, children }: { state: Choice; children: ReactNode })
   );
 }
 
-export function Downloader({ client, demoLinks }: DownloaderProps) {
+export function Downloader({ client, demoLinks, notice, footer }: DownloaderProps) {
   const { url, state, check, backToStart, changeUrl, choose, download, cancelDownload, backToChoice, reset } =
     useDownloader(client);
   const history = useHistory();
@@ -155,6 +159,8 @@ export function Downloader({ client, demoLinks }: DownloaderProps) {
                 </Message>
               </div>
             )}
+
+            {notice}
 
             {demoLinks && start && (
               <div className="mt-4 flex flex-wrap items-center gap-x-6">
@@ -311,7 +317,7 @@ export function Downloader({ client, demoLinks }: DownloaderProps) {
           </Section>
         )}
       </main>
-      <Signature />
+      <Signature extra={footer} />
     </div>
   );
 }

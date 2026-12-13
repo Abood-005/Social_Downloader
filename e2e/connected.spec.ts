@@ -63,3 +63,18 @@ test("is signed, and the link keeps this page open", async ({ page }) => {
   await expect(signature).toHaveAttribute("href", "https://www.sparkwebdigital.ca/");
   await expect(signature).toHaveAttribute("target", "_blank");
 });
+
+test("shows the yt-dlp version, or how to install it", async ({ page }) => {
+  await page.goto("/");
+  const version = page.getByRole("contentinfo").getByText(/^yt-dlp \d{4}\./);
+  const install = page.getByRole("alert").filter({ hasText: "not installed" });
+  await expect(version.or(install)).toBeVisible({ timeout: 20_000 });
+});
+
+test("has its own page for addresses that do not exist", async ({ page }) => {
+  const response = await page.goto("/no-such-page");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "This page does not exist." })).toBeVisible();
+  await page.getByRole("link", { name: "Back to the downloader" }).click();
+  await expect(page.getByLabel("Link from Instagram, TikTok or Facebook")).toBeVisible();
+});
